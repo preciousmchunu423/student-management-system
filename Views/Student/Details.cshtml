@@ -1,0 +1,57 @@
+﻿
+@model ASPNETCore_DB.Models.Student
+
+@{
+    ViewData["Title"] = "Details";
+} 
+
+<h1>Details</h1> <!-- end heading -->
+
+<div>
+    <h4>Student</h4> <!-- end heading -->
+    <hr /> <!-- end horizontal rule -->
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.StudentNumber)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.StudentNumber)
+        </dd> <!-- end definition description -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd> <!-- end definition description -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Surname)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Surname)
+        </dd> <!-- end definition description -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EnrollmentDate)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EnrollmentDate)
+        </dd> <!-- end definition description -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Photo)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            <div class="col-4">
+                <img src="@WebConstants.ImagePath@Model.Photo" width="100" style="border-radius:5px; border:1px solid #bbb" />
+            </div> <!-- end div -->
+        </dd> <!-- end definition description -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt> <!-- end definition term -->
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd> <!-- end definition description -->
+    </dl> <!-- end definition list -->
+</div> <!-- end div -->
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.StudentNumber">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div> <!-- end div -->

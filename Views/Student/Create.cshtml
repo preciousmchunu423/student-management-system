@@ -1,0 +1,71 @@
+﻿
+@model ASPNETCore_DB.Models.Student
+
+@{
+    
+    ViewData["Title"] = "Create";
+} 
+
+<h1>Create</h1> <!-- end heading -->
+
+<h4>Student</h4> <!-- end heading -->
+<hr /> <!-- end horizontal rule -->
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div> <!-- end validation summary -->
+            <div class="form-group">
+                <label asp-for="StudentNumber" class="control-label"></label>
+                <input asp-for="StudentNumber" class="form-control" />
+                <span asp-validation-for="StudentNumber" class="text-danger"></span>
+            </div> <!-- end form group -->
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div> <!-- end form group -->
+            <div class="form-group">
+                <label asp-for="Surname" class="control-label"></label>
+                <input asp-for="Surname" class="form-control" />
+                <span asp-validation-for="Surname" class="text-danger"></span>
+            </div> <!-- end form group -->
+            <div class="form-group">
+                <label asp-for="EnrollmentDate" class="control-label"></label>
+                <input asp-for="EnrollmentDate" class="form-control" />
+                <span asp-validation-for="EnrollmentDate" class="text-danger"></span>
+            </div> <!-- end form group -->
+            <div class="form-group row">
+                <div class="col-4">
+                    Photo
+                    <img src="@WebConstants.ImagePath@Model.Photo" width="100" style="border-radius:5px; border:1px solid #bbb " />
+                </div> <!-- end div -->
+            </div> <!-- end form group -->
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div> <!-- end form group -->
+            <br />
+            <div class="form-group row">
+                <div class="col-8">
+                    <input type="file" name="files" id="uploadBox" multiple class="form-control" />
+                </div> <!-- end div -->
+            </div> <!-- end form group -->
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div> <!-- end form group -->
+        </form> <!-- end form -->
+    </div> <!-- end div -->
+</div> <!-- end row -->
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div> <!-- end div -->
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+} 
